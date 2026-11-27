@@ -8,7 +8,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 import org.bukkit.event.entity.EntityDamageEvent
 
-class DamageListener(): Listener {
+object DamageListener: Listener {
     @EventHandler
     fun onDamage(event: EntityDamageEvent) {
         if(event.entity is Player) {

@@ -16,20 +16,18 @@ import dev.thebjoredcraft.ultimatemoderation.player.PlayerDisconnectListener
 import dev.thebjoredcraft.ultimatemoderation.spectatemode.SpectateModeCommand
 import dev.thebjoredcraft.ultimatemoderation.spectatemode.SpectateModeService
 import dev.thebjoredcraft.ultimatemoderation.staffchat.StaffChatCommand
-import dev.thebjoredcraft.ultimatemoderation.staffchat.StaffChatController
 import dev.thebjoredcraft.ultimatemoderation.staffchat.StaffChatListener
 import dev.thebjoredcraft.ultimatemoderation.util.Colors
 import dev.thebjoredcraft.ultimatemoderation.util.MessageBuilder
 import dev.thebjoredcraft.ultimatemoderation.vanish.VanishCommand
 import kotlinx.coroutines.runBlocking
-
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin.getPlugin
 
 val plugin: UltimateModerationPaper get() = getPlugin(UltimateModerationPaper::class.java)
 
-class UltimateModerationPaper(): SuspendingJavaPlugin() {
+class UltimateModerationPaper() : SuspendingJavaPlugin() {
     override fun onEnable() {
         SpectateModeCommand("spectatemode").register()
         FreezeCommand("freeze").register()
@@ -40,12 +38,12 @@ class UltimateModerationPaper(): SuspendingJavaPlugin() {
         AuthLoginCommand("login").register()
         AuthLogoutCommand("logout").register()
 
-        Bukkit.getPluginManager().registerEvents(SwapOffhandListener(), this)
-        Bukkit.getPluginManager().registerEvents(DamageListener(), this)
-        Bukkit.getPluginManager().registerEvents(MoveListener(), this)
-        Bukkit.getPluginManager().registerEvents(StaffChatListener(), this)
-        Bukkit.getPluginManager().registerEvents(AuthListener(), this)
-        Bukkit.getPluginManager().registerEvents(PlayerDisconnectListener(), this)
+        Bukkit.getPluginManager().registerEvents(SwapOffhandListener, this)
+        Bukkit.getPluginManager().registerEvents(DamageListener, this)
+        Bukkit.getPluginManager().registerEvents(MoveListener, this)
+        Bukkit.getPluginManager().registerEvents(StaffChatListener, this)
+        Bukkit.getPluginManager().registerEvents(AuthListener, this)
+        Bukkit.getPluginManager().registerEvents(PlayerDisconnectListener, this)
 
         SpectateModeService.startTask()
         DiscordWebsocketService.reload()
@@ -76,7 +74,8 @@ class UltimateModerationPaper(): SuspendingJavaPlugin() {
         }
 
         fun disable(reason: String) {
-            Bukkit.getConsoleSender().sendMessage(MessageBuilder().withPrefix().error(reason).build())
+            Bukkit.getConsoleSender()
+                .sendMessage(MessageBuilder().withPrefix().error(reason).build())
             Bukkit.getPluginManager().disablePlugin(plugin)
         }
     }

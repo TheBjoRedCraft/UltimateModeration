@@ -6,13 +6,13 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerQuitEvent
 
-class StaffChatListener(): Listener {
+object StaffChatListener : Listener {
     @EventHandler
     fun onAsyncChat(event: AsyncChatEvent) {
-        if(StaffChatController.inStaffChat(event.player)) {
+        if (StaffChatController.inStaffChat(event.player)) {
             event.isCancelled = true
 
-            for(player in StaffChatController.getStaffChatPlayers()) {
+            for (player in StaffChatController.getStaffChatPlayers()) {
                 StaffChatController.chat(player, event.message())
             }
         }

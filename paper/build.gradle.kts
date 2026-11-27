@@ -25,12 +25,10 @@ dependencies {
     compileOnly("dev.jorel:commandapi-bukkit-core:9.5.2")
 
     implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
-    implementation("dev.hsbrysk:caffeine-coroutines:1.2.0")
-
+    implementation ("com.sksamuel.aedile:aedile-core:2.0.3")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-api:2.21.0")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-core:2.21.0")
 
-    implementation ("com.sksamuel.aedile:aedile-core:2.0.3")
     implementation("com.github.TheBjoRedCraft.railway:railway-database:+")
 }
 

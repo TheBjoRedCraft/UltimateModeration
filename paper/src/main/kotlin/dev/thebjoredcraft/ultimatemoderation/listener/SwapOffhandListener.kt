@@ -6,7 +6,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerSwapHandItemsEvent
 
-class SwapOffhandListener() : Listener {
+object SwapOffhandListener : Listener {
     @EventHandler
     fun onSwapOffhand(event: PlayerSwapHandItemsEvent) {
         if(SpectateModeService.isSpectating(event.player)) {
