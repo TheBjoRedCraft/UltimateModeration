@@ -27,7 +27,7 @@ import org.bukkit.plugin.java.JavaPlugin.getPlugin
 
 val plugin: UltimateModerationPaper get() = getPlugin(UltimateModerationPaper::class.java)
 
-class UltimateModerationPaper() : SuspendingJavaPlugin() {
+class UltimateModerationPaper : SuspendingJavaPlugin() {
     override fun onEnable() {
         SpectateModeCommand("spectatemode").register()
         FreezeCommand("freeze").register()

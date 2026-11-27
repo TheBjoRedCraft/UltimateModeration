@@ -12,28 +12,21 @@ version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
-    maven {
-        name = "papermc"
-        url = uri("https://repo.papermc.io/repository/maven-public/")
-    }
-
+    maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.codemc.org/repository/maven-public/")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
-    compileOnly("dev.jorel:commandapi-bukkit-core:9.5.2")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("dev.jorel:commandapi-bukkit-core:12.0.0")
+    compileOnly("dev.jorel:commandapi-kotlin-bukkit:12.0.0")
 
     implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
-    implementation ("com.sksamuel.aedile:aedile-core:2.0.3")
+    implementation("com.sksamuel.aedile:aedile-core:2.0.3")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-api:2.21.0")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-core:2.21.0")
 
     implementation("com.github.TheBjoRedCraft.railway:railway-database:+")
-}
-
-tasks.shadowJar {
-    archiveFileName = "UltimateModeration-$version.jar"
 }
 
 tasks.runServer {
@@ -51,7 +44,7 @@ paper {
     author = "TheBjoRedCraft"
     website = "https://github.com/TheBjoRedCraft/UltimateModeration"
     version = "$version"
-    apiVersion = "1.21.4"
+    apiVersion = "26.3"
     description = "A modern Minecraft moderation plugin written in Kotlin"
 
     serverDependencies {
@@ -63,5 +56,5 @@ paper {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
