@@ -7,7 +7,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerLoginEvent
 
-class PlayerInitialListener(): Listener {
+class PlayerInitialListener: Listener {
     @EventHandler
     fun onLogin(event: PlayerLoginEvent) {
         plugin.launch {

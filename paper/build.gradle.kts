@@ -26,19 +26,24 @@ dependencies {
 
     implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
     implementation("dev.hsbrysk:caffeine-coroutines:1.2.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
 
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-api:2.21.0")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-core:2.21.0")
 
-    implementation("org.jetbrains.exposed:exposed-core:0.59.0")
-    implementation("org.jetbrains.exposed:exposed-dao:0.59.0")
-    implementation("org.jetbrains.exposed:exposed-jdbc:0.59.0")
     implementation ("com.sksamuel.aedile:aedile-core:2.0.3")
+    implementation("com.github.TheBjoRedCraft.railway:railway-database:+")
 }
 
 tasks.shadowJar {
     archiveFileName = "UltimateModeration-$version.jar"
+}
+
+tasks.runServer {
+    minecraftVersion("26.3")
+
+    downloadPlugins {
+        register("")
+    }
 }
 
 paper {
