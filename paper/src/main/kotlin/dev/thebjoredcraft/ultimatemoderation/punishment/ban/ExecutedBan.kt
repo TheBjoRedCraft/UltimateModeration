@@ -3,6 +3,10 @@ package dev.thebjoredcraft.ultimatemoderation.punishment.ban
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
 import java.util.*
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 data class ExecutedBan(
     val banID: Long,
@@ -12,4 +16,33 @@ data class ExecutedBan(
     val duration: PunishmentDuration,
     val reason: String,
     val notes: List<String>
-)
+) {
+    data class DurationUpdate(
+        val duration: PunishmentDuration,
+        val set: Boolean,
+        val plus: Boolean
+    ) {
+        companion object {
+            fun fromString(input: String): DurationUpdate {
+                val regex = Regex("""([+-]?)(\d+)([dhms])""")
+                val matchResult = regex.matchEntire(input)
+                    ?: error("Invalid duration format: $input")
+
+                val (sign, value, unit) = matchResult.destructured
+                val durationValue = when (unit) {
+                    "d" -> value.toLong().days
+                    "h" -> value.toLong().hours
+                    "m" -> value.toLong().minutes
+                    "s" -> value.toLong().seconds
+                    else -> error("Invalid duration unit: $unit")
+                }
+
+                return DurationUpdate(
+                    duration = PunishmentDuration(durationValue),
+                    set = sign.isEmpty(),
+                    plus = sign == "+"
+                )
+            }
+        }
+    }
+}

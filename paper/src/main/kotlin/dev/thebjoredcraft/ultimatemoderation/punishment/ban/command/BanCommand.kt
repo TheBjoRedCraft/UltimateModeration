@@ -13,6 +13,7 @@ import org.incendo.cloud.kotlin.extension.buildAndRegister
 import org.incendo.cloud.parser.ParserDescriptor
 import org.incendo.cloud.parser.standard.StringParser.greedyStringParser
 import org.incendo.cloud.parser.standard.StringParser.stringParser
+import kotlin.jvm.optionals.getOrNull
 
 fun banCommand() {
     plugin.commandManager.buildAndRegister("ban") {
@@ -23,10 +24,14 @@ fun banCommand() {
         suspendingHandler { context ->
             val player = context.get<OfflinePlayer>("player")
             val type = context.get<BanType>("type")
-            val note = context.get<String>("notes")
+            val note = context.optional<String>("notes")
 
             val banned = BanRepository.execute(
-                player, type.duration, type.displayname, listOf(note),
+                player, type.duration, type.displayname, mutableListOf<String>().apply {
+                    note.getOrNull()?.let {
+                        add(it)
+                    }
+                },
                 PunishmentExecution.sourceExecution(context.sender())
             )
 
