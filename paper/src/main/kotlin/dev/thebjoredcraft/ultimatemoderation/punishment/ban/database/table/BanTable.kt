@@ -1,8 +1,8 @@
 package dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table
 
 import dev.thebjoredcraft.railway.database.table.auditable.AuditableLongIdTable
-import dev.thebjoredcraft.railway.database.table.column.offsetDateTime
 import dev.thebjoredcraft.railway.database.table.column.stringUuid
+import dev.thebjoredcraft.railway.database.table.column.time.offsetDateTime
 
 object BanTable : AuditableLongIdTable("um_bans") {
     val playerId = stringUuid("player_uuid")

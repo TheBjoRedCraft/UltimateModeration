@@ -25,10 +25,10 @@ dependencies {
     implementation("org.incendo:cloud-kotlin-coroutines:2.0.0")
     implementation("org.incendo:cloud-kotlin-extensions:2.0.0")
 
-    implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-api:2.21.0")
-    implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-core:2.21.0")
+    implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-api:2.23.0")
+    implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-core:2.23.0")
 
-    implementation("com.github.TheBjoRedCraft.railway:railway-database:1.0.9")
+    implementation("com.github.TheBjoRedCraft.railway:railway-database:1.1.0")
 }
 
 tasks.shadowJar {

@@ -1,5 +1,6 @@
 package dev.thebjoredcraft.ultimatemoderation.punishment.ban.command
 
+import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import dev.thebjoredcraft.ultimatemoderation.plugin
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
@@ -7,6 +8,7 @@ import dev.thebjoredcraft.ultimatemoderation.punishment.ban.BanMessages
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.BanRepository
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
+import kotlinx.coroutines.withContext
 import org.bukkit.OfflinePlayer
 import org.incendo.cloud.bukkit.parser.OfflinePlayerParser
 import org.incendo.cloud.kotlin.coroutines.extension.suspendingHandler
@@ -38,7 +40,11 @@ fun banCommand() {
             )
 
             if (banned != null) {
-                player.player?.kick(BanMessages.buildBanMessage(banned))
+                player.player?.let {
+                    withContext(plugin.entityDispatcher(it)) {
+                        it.kick(BanMessages.buildBanMessage(banned))
+                    }
+                }
                 context.sender().sendRichSuccess("Banned ${player.name}.")
             } else {
                 context.sender().sendRichFailure("${player.name} is already banned.")
@@ -69,7 +75,11 @@ fun banCommand() {
             )
 
             if (banned != null) {
-                player.player?.kick(BanMessages.buildBanMessage(banned))
+                player.player?.let {
+                    withContext(plugin.entityDispatcher(it)) {
+                        it.kick(BanMessages.buildBanMessage(banned))
+                    }
+                }
                 context.sender().sendRichSuccess("Banned ${player.name}.")
             } else {
                 context.sender().sendRichFailure("${player.name} is already banned.")
