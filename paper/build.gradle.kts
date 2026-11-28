@@ -28,8 +28,8 @@ dependencies {
     implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-api:2.23.0")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-core:2.23.0")
 
-    implementation("com.github.TheBjoRedCraft.railway:railway-config:1.1.1")
-    implementation("com.github.TheBjoRedCraft.railway:railway-database:1.1.0")
+    implementation("com.github.TheBjoRedCraft.railway:railway-config:1.1.4")
+    implementation("com.github.TheBjoRedCraft.railway:railway-database:1.1.4")
 }
 
 tasks.shadowJar {

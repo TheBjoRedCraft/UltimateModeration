@@ -28,6 +28,6 @@ data class UMConfig(
                 duration = PunishmentDuration(30.days)
             )
         ),
-        val banMessage: String = "<br><red><b>YOU HAVE BEEN BANNED FROM THIS SERVER</b>Due to a violation of the server rules, you have been<br>blocked from accessing this server.<br><br><red>Reason: %reason%<br><br><gray>Date: %created_at%<br>Expiration: %expiration% (in %remaining%)<br><br><br><white>If you believe this is a mistake, <br>please open an ban appeal in our discord (%banid%)<br><br>discord.gg/myserver"
+        val banMessage: String = "<br><red><b>YOU HAVE BEEN BANNED FROM THIS SERVER</b><br><br>Due to a violation of the server guidelines, you have been<br>blocked from accessing this server.<br><br><red>Reason: %reason%<br><br><gray>Date: %created_at%<br>Expiration: %expiration% (in %remaining%)<br><br><br><white>If you believe this is a mistake, <br>please open an ban appeal in our discord <gray>(%banid%)<br><br><white>discord.gg/myserver"
     )
 }

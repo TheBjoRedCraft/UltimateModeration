@@ -25,8 +25,10 @@ object BanRepository {
         notes: List<String>,
         executor: PunishmentExecution
     ) = suspendTransaction {
-        if (BanTable.selectAll().where { BanTable.playerId eq player.uniqueId }
-                .firstOrNull() != null) {
+        if (BanTable.selectAll()
+                .where { BanTable.playerId eq player.uniqueId and BanTable.unbannedAt.isNull() }
+                .firstOrNull() != null
+        ) {
             return@suspendTransaction null
         }
 

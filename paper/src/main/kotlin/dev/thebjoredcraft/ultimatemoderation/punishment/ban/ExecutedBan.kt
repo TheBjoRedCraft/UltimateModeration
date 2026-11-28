@@ -45,6 +45,14 @@ data class ExecutedBan(
         companion object {
             fun fromString(input: String): DurationUpdate {
                 val regex = Regex("""([+-]?)(\d+)([dhms])""")
+                if (input.equals("permanent", ignoreCase = true)) {
+                    return DurationUpdate(
+                        duration = PunishmentDuration(Duration.INFINITE),
+                        set = true,
+                        plus = false
+                    )
+                }
+
                 val matchResult = regex.matchEntire(input)
                     ?: error("Invalid duration format: $input")
 

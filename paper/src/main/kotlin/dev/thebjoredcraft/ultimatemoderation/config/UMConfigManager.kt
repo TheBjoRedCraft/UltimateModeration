@@ -12,7 +12,11 @@ object UMConfigManager {
             PunishmentDuration::class.java,
             PunishmentDurationSerializer
         )
-        ConfigManager.create(plugin.dataPath, RailwayConfigFormat.YAML, UMConfig())
+        ConfigManager.create(
+            plugin.dataPath.resolve("config.yml"),
+            RailwayConfigFormat.YAML,
+            UMConfig()
+        )
     }
 
     fun load() = configManager.load()
