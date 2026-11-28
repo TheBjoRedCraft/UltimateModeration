@@ -2,6 +2,7 @@ package dev.thebjoredcraft.ultimatemoderation
 
 import com.github.shynixn.mccoroutine.folia.SuspendingJavaPlugin
 import dev.thebjoredcraft.railway.database.DatabaseConnection
+import dev.thebjoredcraft.ultimatemoderation.config.UMConfigManager
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banEditCommand
@@ -26,6 +27,10 @@ val plugin get() = getPlugin(UltimateModerationPaper::class.java)
 
 class UltimateModerationPaper : SuspendingJavaPlugin() {
     lateinit var commandManager: PaperCommandManager<CommandSourceStack>
+
+    override suspend fun onLoadAsync() {
+        UMConfigManager.load()
+    }
 
     override suspend fun onEnableAsync() {
         commandManager = PaperCommandManager.builder()

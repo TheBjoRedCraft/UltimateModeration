@@ -2,9 +2,13 @@ package dev.thebjoredcraft.ultimatemoderation.punishment.ban
 
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
+import java.time.OffsetDateTime
+import java.time.temporal.ChronoUnit
 import java.util.*
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -17,6 +21,22 @@ data class ExecutedBan(
     val reason: String,
     val notes: List<String>
 ) {
+    val remainingDuration: PunishmentDuration
+        get() {
+            if (duration.duration.isInfinite()) {
+                return PunishmentDuration(Duration.INFINITE)
+            }
+
+            val expiration =
+                executer.createdAt.plus(duration.duration.inWholeMilliseconds, ChronoUnit.MILLIS)
+            val remaining = java.time.Duration.between(OffsetDateTime.now(), expiration)
+                .toMillis()
+                .coerceAtLeast(0)
+                .milliseconds
+
+            return PunishmentDuration(remaining)
+        }
+
     data class DurationUpdate(
         val duration: PunishmentDuration,
         val set: Boolean,

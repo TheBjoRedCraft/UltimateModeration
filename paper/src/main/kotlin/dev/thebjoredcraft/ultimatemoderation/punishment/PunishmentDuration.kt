@@ -1,11 +1,13 @@
 package dev.thebjoredcraft.ultimatemoderation.punishment
 
+import org.spongepowered.configurate.objectmapping.ConfigSerializable
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
+@ConfigSerializable
 data class PunishmentDuration(
     val duration: Duration
 ) {
