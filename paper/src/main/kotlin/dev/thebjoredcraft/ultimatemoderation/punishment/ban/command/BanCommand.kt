@@ -17,6 +17,7 @@ import kotlin.jvm.optionals.getOrNull
 
 fun banCommand() {
     plugin.commandManager.buildAndRegister("ban") {
+        permission("ultimatemoderation.command.ban")
         required("player", OfflinePlayerParser.offlinePlayerParser())
         required("type", ParserDescriptor.of(BanTypeParser, BanType::class.java))
         optional("notes", greedyStringParser())
@@ -44,6 +45,7 @@ fun banCommand() {
     }
 
     plugin.commandManager.buildAndRegister("ban") {
+        permission("ultimatemoderation.command.ban.custom")
         required("player", OfflinePlayerParser.offlinePlayerParser())
 
         literal("#custom")

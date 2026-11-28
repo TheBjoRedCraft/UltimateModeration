@@ -13,6 +13,7 @@ import org.incendo.cloud.parser.standard.StringParser.stringParser
 
 fun banEditCommand() {
     plugin.commandManager.buildAndRegister("banedit") {
+        permission("ultimatemoderation.command.banedit.note")
         required("player", OfflinePlayerParser.offlinePlayerParser())
 
         literal("note")
@@ -38,6 +39,7 @@ fun banEditCommand() {
     }
 
     plugin.commandManager.buildAndRegister("banedit") {
+        permission("ultimatemoderation.command.banedit.duration")
         required("player", OfflinePlayerParser.offlinePlayerParser())
 
         literal("duration")

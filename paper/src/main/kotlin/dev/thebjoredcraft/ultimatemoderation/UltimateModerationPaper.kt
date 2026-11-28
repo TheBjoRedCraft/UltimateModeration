@@ -2,17 +2,11 @@ package dev.thebjoredcraft.ultimatemoderation
 
 import com.github.shynixn.mccoroutine.bukkit.SuspendingJavaPlugin
 import dev.thebjoredcraft.railway.database.DatabaseConnection
-import dev.thebjoredcraft.ultimatemoderation.listener.DamageListener
-import dev.thebjoredcraft.ultimatemoderation.listener.MoveListener
-import dev.thebjoredcraft.ultimatemoderation.listener.SwapOffhandListener
-import dev.thebjoredcraft.ultimatemoderation.player.PlayerDisconnectListener
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banEditCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.unbanCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
-import dev.thebjoredcraft.ultimatemoderation.spectatemode.SpectateModeService
-import dev.thebjoredcraft.ultimatemoderation.staffchat.StaffChatListener
 import dev.thebjoredcraft.ultimatemoderation.util.Colors
 import dev.thebjoredcraft.ultimatemoderation.util.MessageBuilder
 import io.leangen.geantyref.TypeToken
@@ -34,14 +28,6 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
         unbanCommand()
 
         DatabaseConnection.create(plugin.dataPath)
-
-        Bukkit.getPluginManager().registerEvents(SwapOffhandListener, this)
-        Bukkit.getPluginManager().registerEvents(DamageListener, this)
-        Bukkit.getPluginManager().registerEvents(MoveListener, this)
-        Bukkit.getPluginManager().registerEvents(StaffChatListener, this)
-        Bukkit.getPluginManager().registerEvents(PlayerDisconnectListener, this)
-
-        SpectateModeService.startTask()
     }
 
     override suspend fun onDisableAsync() {

@@ -11,6 +11,7 @@ import org.incendo.cloud.parser.standard.StringParser
 import kotlin.jvm.optionals.getOrNull
 
 fun unbanCommand() = plugin.commandManager.buildAndRegister("unban") {
+    permission("ultimatemoderation.command.unban")
     required("player", OfflinePlayerParser.offlinePlayerParser())
     optional("note", StringParser.greedyStringParser())
 
