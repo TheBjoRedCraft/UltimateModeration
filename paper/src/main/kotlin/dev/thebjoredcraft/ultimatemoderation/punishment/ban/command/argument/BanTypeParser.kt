@@ -7,6 +7,7 @@ import org.incendo.cloud.context.CommandContext
 import org.incendo.cloud.context.CommandInput
 import org.incendo.cloud.parser.ArgumentParseResult
 import org.incendo.cloud.parser.ArgumentParser
+import org.incendo.cloud.suggestion.SuggestionProvider
 import kotlin.time.Duration.Companion.days
 
 private val banTypes = listOf(
@@ -44,4 +45,7 @@ object BanTypeParser : ArgumentParser<CommandSourceStack, BanType> {
 
         return ArgumentParseResult.success(banType)
     }
+
+    override fun suggestionProvider() =
+        SuggestionProvider.suggestingStrings<CommandSourceStack>(banTypes.map { it.id })
 }

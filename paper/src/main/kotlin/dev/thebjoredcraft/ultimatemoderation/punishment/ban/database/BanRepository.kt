@@ -26,7 +26,7 @@ object BanRepository {
     ) = suspendTransaction {
         if (BanTable.selectAll().where { BanTable.playerId eq player.uniqueId }
                 .firstOrNull() != null) {
-            return@suspendTransaction false
+            return@suspendTransaction null
         }
 
         val banId = BanTable.insertAndGetId {
@@ -46,7 +46,15 @@ object BanRepository {
             this[BanNotesTable.note] = note
         }
 
-        return@suspendTransaction true
+        return@suspendTransaction ExecutedBan(
+            banID = banId,
+            playerUuid = player.uniqueId,
+            playerName = player.name ?: "Unknown",
+            executer = executor,
+            duration = duration,
+            reason = reason,
+            notes = notes
+        )
     }
 
     suspend fun findAll(player: OfflinePlayer): List<ExecutedBan> = suspendTransaction {

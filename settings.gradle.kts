@@ -4,5 +4,3 @@ plugins {
 
 rootProject.name = "UltimateModeration"
 include("paper")
-
-include("velocity")

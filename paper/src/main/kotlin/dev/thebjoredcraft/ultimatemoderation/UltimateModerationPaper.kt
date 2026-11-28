@@ -6,20 +6,30 @@ import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.Ban
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banEditCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.unbanCommand
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanNotesTable
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanTable
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
 import dev.thebjoredcraft.ultimatemoderation.util.Colors
 import dev.thebjoredcraft.ultimatemoderation.util.MessageBuilder
 import io.leangen.geantyref.TypeToken
+import io.papermc.paper.command.brigadier.CommandSourceStack
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin.getPlugin
 import org.incendo.cloud.execution.ExecutionCoordinator
 import org.incendo.cloud.paper.PaperCommandManager
+import org.jetbrains.exposed.v1.r2dbc.SchemaUtils
+import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 
-val plugin: UltimateModerationPaper get() = getPlugin(UltimateModerationPaper::class.java)
+val plugin get() = getPlugin(UltimateModerationPaper::class.java)
 
 class UltimateModerationPaper : SuspendingJavaPlugin() {
+    lateinit var commandManager: PaperCommandManager<CommandSourceStack>
+
     override suspend fun onEnableAsync() {
+        commandManager = PaperCommandManager.builder()
+            .executionCoordinator(ExecutionCoordinator.asyncCoordinator())
+            .buildOnEnable(this)
         commandManager.parserRegistry()
             .registerParserSupplier(TypeToken.get(BanType::class.java)) { BanTypeParser }
 
@@ -28,15 +38,15 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
         unbanCommand()
 
         DatabaseConnection.create(plugin.dataPath)
+
+        suspendTransaction {
+            SchemaUtils.create(BanTable, BanNotesTable)
+        }
     }
 
     override suspend fun onDisableAsync() {
         DatabaseConnection.disconnect()
     }
-
-    val commandManager = PaperCommandManager.builder()
-        .executionCoordinator(ExecutionCoordinator.asyncCoordinator())
-        .buildOnEnable(this)
 
     companion object {
         fun send(messageBuilder: MessageBuilder, vararg players: Player) {

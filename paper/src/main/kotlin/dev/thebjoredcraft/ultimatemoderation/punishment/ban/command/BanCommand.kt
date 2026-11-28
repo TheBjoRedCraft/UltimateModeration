@@ -3,6 +3,7 @@ package dev.thebjoredcraft.ultimatemoderation.punishment.ban.command
 import dev.thebjoredcraft.ultimatemoderation.plugin
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.BanMessages
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.BanRepository
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
@@ -36,7 +37,8 @@ fun banCommand() {
                 PunishmentExecution.sourceExecution(context.sender())
             )
 
-            if (banned) {
+            if (banned != null) {
+                player.player?.kick(BanMessages.buildBanMessage(banned))
                 context.sender().sendRichSuccess("Banned ${player.name}.")
             } else {
                 context.sender().sendRichFailure("${player.name} is already banned.")
@@ -66,7 +68,8 @@ fun banCommand() {
                 PunishmentExecution.sourceExecution(context.sender())
             )
 
-            if (banned) {
+            if (banned != null) {
+                player.player?.kick(BanMessages.buildBanMessage(banned))
                 context.sender().sendRichSuccess("Banned ${player.name}.")
             } else {
                 context.sender().sendRichFailure("${player.name} is already banned.")
