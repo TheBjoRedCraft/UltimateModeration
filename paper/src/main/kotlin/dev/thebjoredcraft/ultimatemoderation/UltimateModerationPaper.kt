@@ -8,6 +8,7 @@ import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banEditComma
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.unbanCommand
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanNotesTable
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanTable
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.listener.BanListener
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
 import dev.thebjoredcraft.ultimatemoderation.util.Colors
 import dev.thebjoredcraft.ultimatemoderation.util.MessageBuilder
@@ -36,6 +37,8 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
         banCommand()
         banEditCommand()
         unbanCommand()
+
+        Bukkit.getPluginManager().registerEvents(BanListener, this)
 
         DatabaseConnection.create(plugin.dataPath)
 

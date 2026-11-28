@@ -14,6 +14,7 @@ import org.jetbrains.exposed.v1.r2dbc.insertAndGetId
 import org.jetbrains.exposed.v1.r2dbc.selectAll
 import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import org.jetbrains.exposed.v1.r2dbc.update
+import java.util.*
 import kotlin.time.Duration.Companion.milliseconds
 
 object BanRepository {
@@ -54,6 +55,34 @@ object BanRepository {
             duration = duration,
             reason = reason,
             notes = notes
+        )
+    }
+
+    suspend fun findActiveBan(playerUuid: UUID): ExecutedBan? = suspendTransaction {
+        val ban = BanTable
+            .selectAll()
+            .where { BanTable.playerId eq playerUuid and BanTable.unbannedAt.isNull() }
+            .orderBy(BanTable.createdAt, SortOrder.DESC)
+            .limit(1)
+            .firstOrNull() ?: return@suspendTransaction null
+
+        val notes = BanNotesTable
+            .selectAll()
+            .where { BanNotesTable.banId eq ban[BanTable.id].value }
+            .toList()
+
+        return@suspendTransaction ExecutedBan(
+            banID = ban[BanTable.id].value,
+            playerUuid = ban[BanTable.playerId],
+            playerName = ban[BanTable.playerName],
+            executer = PunishmentExecution(
+                executorName = ban[BanTable.executorName],
+                executorUuid = ban[BanTable.executorUuid],
+                createdAt = ban[BanTable.createdAt]
+            ),
+            duration = PunishmentDuration(ban[BanTable.duration].milliseconds),
+            reason = ban[BanTable.reason],
+            notes = notes.map { it[BanNotesTable.note] }
         )
     }
 
