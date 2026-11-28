@@ -14,19 +14,23 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.codemc.org/repository/maven-public/")
+    maven("https://jitpack.io/")
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    compileOnly("dev.jorel:commandapi-bukkit-core:12.0.0")
-    compileOnly("dev.jorel:commandapi-kotlin-bukkit:12.0.0")
 
     implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
     implementation("com.sksamuel.aedile:aedile-core:2.0.3")
+
+    implementation("org.incendo:cloud-paper:2.0.0")
+    implementation("org.incendo:cloud-kotlin-coroutines:2.0.0")
+    implementation("org.incendo:cloud-kotlin-extensions:2.0.0")
+
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-api:2.21.0")
     implementation("com.github.shynixn.mccoroutine:mccoroutine-bukkit-core:2.21.0")
 
-    implementation("com.github.TheBjoRedCraft.railway:railway-database:+")
+    implementation("com.github.TheBjoRedCraft.railway:railway-database:1.0.9")
 }
 
 tasks.runServer {
@@ -57,4 +61,7 @@ paper {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions {
+        freeCompilerArgs.add("-Xlambdas=class")
+    }
 }

@@ -1,0 +1,69 @@
+package dev.thebjoredcraft.ultimatemoderation.punishment.ban.command
+
+import dev.thebjoredcraft.ultimatemoderation.plugin
+import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
+import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.BanService
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
+import org.bukkit.OfflinePlayer
+import org.incendo.cloud.bukkit.parser.OfflinePlayerParser
+import org.incendo.cloud.kotlin.coroutines.extension.suspendingHandler
+import org.incendo.cloud.kotlin.extension.buildAndRegister
+import org.incendo.cloud.parser.ParserDescriptor
+import org.incendo.cloud.parser.standard.StringParser.greedyStringParser
+import org.incendo.cloud.parser.standard.StringParser.stringParser
+
+fun banCommand() {
+    plugin.commandManager.buildAndRegister("ban") {
+        required("player", OfflinePlayerParser.offlinePlayerParser())
+        required("type", ParserDescriptor.of(BanTypeParser, BanType::class.java))
+        optional("notes", greedyStringParser())
+
+        suspendingHandler { context ->
+            val player = context.get<OfflinePlayer>("player")
+            val type = context.get<BanType>("type")
+            val note = context.get<String>("notes")
+
+            val banned = BanService.execute(
+                player, type.duration, type.displayname, listOf(note),
+                PunishmentExecution.sourceExecution(context.sender())
+            )
+
+            if (banned) {
+                context.sender().sendRichSuccess("Banned ${player.name}.")
+            } else {
+                context.sender().sendRichFailure("${player.name} is already banned.")
+            }
+        }
+    }
+
+    plugin.commandManager.buildAndRegister("ban") {
+        required("player", OfflinePlayerParser.offlinePlayerParser())
+
+        literal("#custom")
+
+        required("duration", stringParser())
+        required("reason", greedyStringParser())
+
+        suspendingHandler { context ->
+            val player = context.get<OfflinePlayer>("player")
+            val duration = PunishmentDuration.fromString(context.get("duration"))
+            val reason = context.get<String>("reason")
+
+            val banned = BanService.execute(
+                player,
+                duration,
+                reason,
+                listOf(),
+                PunishmentExecution.sourceExecution(context.sender())
+            )
+
+            if(banned) {
+                context.sender().sendRichSuccess("Banned ${player.name}.")
+            } else {
+                context.sender().sendRichFailure("${player.name} is already banned.")
+            }
+        }
+    }
+}
