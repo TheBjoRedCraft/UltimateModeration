@@ -3,8 +3,8 @@ package dev.thebjoredcraft.ultimatemoderation.punishment.ban.command
 import dev.thebjoredcraft.ultimatemoderation.plugin
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentDuration
 import dev.thebjoredcraft.ultimatemoderation.punishment.PunishmentExecution
-import dev.thebjoredcraft.ultimatemoderation.punishment.ban.BanService
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
+import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.BanRepository
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
 import org.bukkit.OfflinePlayer
 import org.incendo.cloud.bukkit.parser.OfflinePlayerParser
@@ -25,7 +25,7 @@ fun banCommand() {
             val type = context.get<BanType>("type")
             val note = context.get<String>("notes")
 
-            val banned = BanService.execute(
+            val banned = BanRepository.execute(
                 player, type.duration, type.displayname, listOf(note),
                 PunishmentExecution.sourceExecution(context.sender())
             )
@@ -51,7 +51,7 @@ fun banCommand() {
             val duration = PunishmentDuration.fromString(context.get("duration"))
             val reason = context.get<String>("reason")
 
-            val banned = BanService.execute(
+            val banned = BanRepository.execute(
                 player,
                 duration,
                 reason,
@@ -59,7 +59,7 @@ fun banCommand() {
                 PunishmentExecution.sourceExecution(context.sender())
             )
 
-            if(banned) {
+            if (banned) {
                 context.sender().sendRichSuccess("Banned ${player.name}.")
             } else {
                 context.sender().sendRichFailure("${player.name} is already banned.")

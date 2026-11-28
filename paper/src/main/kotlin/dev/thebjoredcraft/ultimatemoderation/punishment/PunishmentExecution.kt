@@ -3,11 +3,13 @@ package dev.thebjoredcraft.ultimatemoderation.punishment
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import java.time.OffsetDateTime
 import java.util.*
 
 data class PunishmentExecution(
     val executorUuid: UUID,
     val executorName: String,
+    val createdAt: OffsetDateTime = OffsetDateTime.now()
 ) {
     val offlinePlayer get() = Bukkit.getOfflinePlayer(executorUuid)
     fun isServer() = executorUuid == EXECUTOR_SERVER
