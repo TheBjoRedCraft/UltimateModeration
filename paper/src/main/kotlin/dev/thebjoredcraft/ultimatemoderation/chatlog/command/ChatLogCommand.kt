@@ -55,7 +55,7 @@ fun chatLogCommand() {
             }
 
             val link = ChatLogExporter.upload(content)
-            context.sender().sender.sendRichMessage("$PREFIX View chatlog for ${target.name} here: $link")
+            context.sender().sender.sendRichMessage("$PREFIX View chatlog for ${target.name} here: <click:open_url:'$link'>$link</click>")
         }
     }
 }

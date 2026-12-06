@@ -24,7 +24,7 @@ object ChatLogExporter {
 
     suspend fun upload(content: String): String = withContext(Dispatchers.IO) {
         val request = HttpRequest.newBuilder(URI.create(POST_URL))
-            .header("Content-Type", "text/plain")
+            .header("Content-Type", "web/graphql")
             .header(
                 "User-Agent",
                 "UltimateModeration (https://github.com/theBjoRedCraft/ultimatemoderation)"
