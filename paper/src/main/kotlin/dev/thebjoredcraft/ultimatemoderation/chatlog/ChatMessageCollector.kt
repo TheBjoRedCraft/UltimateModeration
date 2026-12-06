@@ -1,0 +1,38 @@
+package dev.thebjoredcraft.ultimatemoderation.chatlog
+
+import com.github.shynixn.mccoroutine.folia.scope
+import dev.thebjoredcraft.ultimatemoderation.chatlog.database.ChatLogRepository
+import dev.thebjoredcraft.ultimatemoderation.plugin
+import dev.thebjoredcraft.ultimatemoderation.util.runAtFixedRate
+import kotlinx.coroutines.Job
+import java.util.*
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.time.Duration.Companion.seconds
+
+object ChatMessageCollector {
+    private lateinit var job: Job
+    private val messageQueue = ConcurrentHashMap.newKeySet<Pair<UUID, String>>()
+
+
+    fun queue(playerUuid: UUID, message: String) {
+        messageQueue.add(playerUuid to message)
+    }
+
+    fun startPush() {
+        job = plugin.scope.runAtFixedRate(5.seconds) {
+            val messages = messageQueue.toList()
+
+            if (messages.isEmpty()) {
+                return@runAtFixedRate
+            }
+
+            ChatLogRepository.batchSaveMessages(messages)
+            messageQueue.removeAll(messages.toSet())
+        }
+    }
+
+    suspend fun stopPush() {
+        job.cancel()
+        job.join()
+    }
+}
