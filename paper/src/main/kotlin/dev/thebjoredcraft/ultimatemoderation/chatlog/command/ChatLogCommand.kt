@@ -19,7 +19,7 @@ fun chatLogCommand() {
 
         suspendingHandler { context ->
             val target = context.get<OfflinePlayer>("player")
-            val chatLog = ChatLogRepository.getAllMessages(target.uniqueId, 50)
+            val chatLog = ChatLogRepository.getMessages(target.uniqueId, 50)
 
             if (chatLog.isEmpty()) {
                 context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")
@@ -43,7 +43,7 @@ fun chatLogCommand() {
 
         suspendingHandler { context ->
             val target = context.get<OfflinePlayer>("player")
-            val chatLog = ChatLogRepository.getAllMessages(target.uniqueId)
+            val chatLog = ChatLogRepository.getMessages(target.uniqueId)
 
             if (chatLog.isEmpty()) {
                 context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")

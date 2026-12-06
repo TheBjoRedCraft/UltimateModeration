@@ -4,6 +4,7 @@ import dev.thebjoredcraft.ultimatemoderation.chatlog.ChatMessageCollector
 import dev.thebjoredcraft.ultimatemoderation.chatlog.type.ChatLogEntry
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
+import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.r2dbc.batchInsert
 import org.jetbrains.exposed.v1.r2dbc.insert
@@ -30,10 +31,11 @@ object ChatLogRepository {
         }
     }
 
-    suspend fun getMessages(playerUuid: UUID, limit: Int = Int.MAX_VALUE): List<ChatLogEntry> =
+    suspend fun loadMessages(playerUuid: UUID, limit: Int = Int.MAX_VALUE): List<ChatLogEntry> =
         suspendTransaction {
             ChatLogsTable.selectAll()
                 .where(ChatLogsTable.playerUuid eq playerUuid)
+                .orderBy(ChatLogsTable.createdAt, SortOrder.DESC)
                 .limit(limit)
                 .map {
                     ChatLogEntry(
@@ -46,7 +48,7 @@ object ChatLogRepository {
         }
 
 
-    suspend fun getAllMessages(playerUuid: UUID, limit: Int = Int.MAX_VALUE): List<ChatLogEntry> {
-        return ChatMessageCollector.getAll() + getMessages(playerUuid, limit)
+    suspend fun getMessages(playerUuid: UUID, limit: Int = Int.MAX_VALUE): List<ChatLogEntry> {
+        return ChatMessageCollector.getAll() + loadMessages(playerUuid, limit)
     }
 }
