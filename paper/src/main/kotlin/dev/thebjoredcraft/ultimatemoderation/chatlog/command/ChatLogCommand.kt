@@ -22,14 +22,17 @@ fun chatLogCommand() {
             val chatLog = ChatLogRepository.getAllMessages(target.uniqueId, 50)
 
             if (chatLog.isEmpty()) {
-                context.sender().sendRichFailure("$PREFIX <red>${target.name} has no chatlog.")
+                context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")
                 return@suspendingHandler
             }
 
             context.sender()
-                .sendRichSuccess("$PREFIX Chatlog for ${target.name}:\n" + chatLog.joinToString("\n$PREFIX ") { entry ->
-                    "[${entry.createdAt.format(formatter)}] ${entry.senderName}: ${entry.message}"
-                })
+                .sender.sendRichMessage(
+                    "$PREFIX Chatlog for ${target.name}:\n" + chatLog.joinToString(
+                        "\n$PREFIX "
+                    ) { entry ->
+                        "[${entry.createdAt.format(formatter)}] ${entry.senderName}: ${entry.message}"
+                    })
         }
     }
 
@@ -43,7 +46,7 @@ fun chatLogCommand() {
             val chatLog = ChatLogRepository.getAllMessages(target.uniqueId)
 
             if (chatLog.isEmpty()) {
-                context.sender().sendRichFailure("$PREFIX <red>${target.name} has no chatlog.")
+                context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")
                 return@suspendingHandler
             }
 
@@ -52,7 +55,7 @@ fun chatLogCommand() {
             }
 
             val link = ChatLogExporter.upload(content)
-            context.sender().sendRichSuccess("$PREFIX View chatlog for ${target.name} here: $link")
+            context.sender().sender.sendRichMessage("$PREFIX View chatlog for ${target.name} here: $link")
         }
     }
 }
