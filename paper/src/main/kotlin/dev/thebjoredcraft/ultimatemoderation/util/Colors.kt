@@ -3,6 +3,7 @@ package dev.thebjoredcraft.ultimatemoderation.util
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.TextColor
+import net.kyori.adventure.text.minimessage.MiniMessage
 
 object Colors {
     val PRIMARY: TextColor = TextColor.color(0x3b92d1)
@@ -38,3 +39,6 @@ object Colors {
     val YELLOW: NamedTextColor = NamedTextColor.YELLOW
     val WHITE: NamedTextColor = NamedTextColor.WHITE
 }
+
+val miniMessage = MiniMessage.miniMessage()
+const val PREFIX = "<gray» <#3b92d1>UM<gray> | <white>"

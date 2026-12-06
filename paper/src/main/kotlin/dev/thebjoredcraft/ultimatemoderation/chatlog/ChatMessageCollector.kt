@@ -2,21 +2,31 @@ package dev.thebjoredcraft.ultimatemoderation.chatlog
 
 import com.github.shynixn.mccoroutine.folia.scope
 import dev.thebjoredcraft.ultimatemoderation.chatlog.database.ChatLogRepository
+import dev.thebjoredcraft.ultimatemoderation.chatlog.type.ChatLogEntry
 import dev.thebjoredcraft.ultimatemoderation.plugin
 import dev.thebjoredcraft.ultimatemoderation.util.runAtFixedRate
 import kotlinx.coroutines.Job
-import java.util.*
+import org.bukkit.entity.Player
+import java.time.OffsetDateTime
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.seconds
 
 object ChatMessageCollector {
     private lateinit var job: Job
-    private val messageQueue = ConcurrentHashMap.newKeySet<Pair<UUID, String>>()
+    private val messageQueue = ConcurrentHashMap.newKeySet<ChatLogEntry>()
 
-
-    fun queue(playerUuid: UUID, message: String) {
-        messageQueue.add(playerUuid to message)
+    fun queue(player: Player, message: String, createdAt: OffsetDateTime) {
+        messageQueue.add(
+            ChatLogEntry(
+                createdAt = createdAt,
+                senderName = player.name,
+                senderUuid = player.uniqueId,
+                message = message
+            )
+        )
     }
+
+    fun getAll() = messageQueue.toList()
 
     fun startPush() {
         job = plugin.scope.runAtFixedRate(5.seconds) {

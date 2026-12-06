@@ -4,6 +4,8 @@ import com.github.shynixn.mccoroutine.folia.SuspendingJavaPlugin
 import dev.thebjoredcraft.railway.database.DatabaseConnection
 import dev.thebjoredcraft.ultimatemoderation.chatlog.ChatLogListener
 import dev.thebjoredcraft.ultimatemoderation.chatlog.ChatMessageCollector
+import dev.thebjoredcraft.ultimatemoderation.chatlog.command.chatLogCommand
+import dev.thebjoredcraft.ultimatemoderation.chatlog.database.ChatLogsTable
 import dev.thebjoredcraft.ultimatemoderation.config.UMConfigManager
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.argument.BanTypeParser
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.command.banCommand
@@ -44,6 +46,7 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
         banCommand()
         banEditCommand()
         unbanCommand()
+        chatLogCommand()
 
         Bukkit.getPluginManager().registerEvents(BanListener, this)
         Bukkit.getPluginManager().registerEvents(ChatLogListener, this)
@@ -51,7 +54,7 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
         DatabaseConnection.create(plugin.dataPath)
 
         suspendTransaction {
-            SchemaUtils.create(BanTable, BanNotesTable)
+            SchemaUtils.create(BanTable, BanNotesTable, ChatLogsTable)
         }
 
         ChatMessageCollector.startPush()
