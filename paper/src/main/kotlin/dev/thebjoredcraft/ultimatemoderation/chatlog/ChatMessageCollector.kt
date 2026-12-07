@@ -1,10 +1,10 @@
 package dev.thebjoredcraft.ultimatemoderation.chatlog
 
 import com.github.shynixn.mccoroutine.folia.scope
+import dev.thebjoredcraft.kcoms.api.common.corountine.runAtFixedRate
 import dev.thebjoredcraft.ultimatemoderation.chatlog.database.ChatLogRepository
 import dev.thebjoredcraft.ultimatemoderation.chatlog.type.ChatLogEntry
 import dev.thebjoredcraft.ultimatemoderation.plugin
-import dev.thebjoredcraft.ultimatemoderation.util.runAtFixedRate
 import kotlinx.coroutines.Job
 import org.bukkit.entity.Player
 import java.time.OffsetDateTime

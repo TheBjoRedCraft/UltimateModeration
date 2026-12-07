@@ -16,17 +16,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-
-    implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
-    implementation("com.sksamuel.aedile:aedile-core:2.0.3")
-
-    implementation("org.incendo:cloud-paper:2.0.2-SNAPSHOT")
-    implementation("org.incendo:cloud-kotlin-coroutines:2.0.0")
-    implementation("org.incendo:cloud-kotlin-extensions:2.0.0")
-
-    implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-api:2.23.0")
-    implementation("com.github.shynixn.mccoroutine:mccoroutine-folia-core:2.23.0")
+    implementation("com.github.Thebjoredcraft.kotlin-commons:kcoms-api-paper:1.1.2-SNAPSHOT")
 
     implementation("com.github.TheBjoRedCraft.railway:railway-config:1.1.4")
     implementation("com.github.TheBjoRedCraft.railway:railway-database:1.1.4")

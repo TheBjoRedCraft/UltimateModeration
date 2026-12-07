@@ -1,9 +1,10 @@
 package dev.thebjoredcraft.ultimatemoderation.chatlog.command
 
+import dev.thebjoredcraft.kcoms.api.common.text.scheme.Colors
+import dev.thebjoredcraft.kcoms.api.common.text.sendText
 import dev.thebjoredcraft.ultimatemoderation.chatlog.ChatLogExporter
 import dev.thebjoredcraft.ultimatemoderation.chatlog.database.ChatLogRepository
 import dev.thebjoredcraft.ultimatemoderation.plugin
-import dev.thebjoredcraft.ultimatemoderation.util.PREFIX
 import org.bukkit.OfflinePlayer
 import org.incendo.cloud.bukkit.parser.OfflinePlayerParser
 import org.incendo.cloud.kotlin.coroutines.extension.suspendingHandler
@@ -22,17 +23,24 @@ fun chatLogCommand() {
             val chatLog = ChatLogRepository.getMessages(target.uniqueId, 50)
 
             if (chatLog.isEmpty()) {
-                context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")
+                context.sender().sender.sendText {
+                    error("${target.name} has no chatlog.")
+                }
                 return@suspendingHandler
             }
 
-            context.sender()
-                .sender.sendRichMessage(
-                    "$PREFIX Chatlog for ${target.name}:\n" + chatLog.joinToString(
-                        "\n$PREFIX "
-                    ) { entry ->
-                        "[${entry.createdAt.format(formatter)}] ${entry.senderName}: ${entry.message}"
-                    })
+            context.sender().sender.sendText {
+                primary("Chatlog for ")
+                colored<Colors.Highlight>(target.name ?: target.uniqueId.toString())
+                primary(":")
+
+                chatLog.forEach {
+                    appendNewline()
+                    primary("[${it.createdAt.format(formatter)}] ")
+                    colored<Colors.Highlight>(it.senderName)
+                    secondary(": ${it.message}")
+                }
+            }
         }
     }
 
@@ -46,7 +54,9 @@ fun chatLogCommand() {
             val chatLog = ChatLogRepository.getMessages(target.uniqueId)
 
             if (chatLog.isEmpty()) {
-                context.sender().sender.sendRichMessage("$PREFIX <red>${target.name} has no chatlog.")
+                context.sender().sender.sendText {
+                    error("${target.name} has no chatlog.")
+                }
                 return@suspendingHandler
             }
 
@@ -55,7 +65,14 @@ fun chatLogCommand() {
             }
 
             val link = ChatLogExporter.upload(content)
-            context.sender().sender.sendRichMessage("$PREFIX View chatlog for ${target.name} here: <click:open_url:'$link'>$link</click>")
+            context.sender().sender.sendText {
+                primary("View chatlog for ")
+                colored<Colors.Highlight>(target.name ?: target.uniqueId.toString())
+                primary(" here: ")
+                secondary(link) {
+                    clickOpensUrl(link)
+                }
+            }
         }
     }
 }

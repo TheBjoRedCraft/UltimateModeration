@@ -15,12 +15,9 @@ import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanNo
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.database.table.BanTable
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.listener.BanListener
 import dev.thebjoredcraft.ultimatemoderation.punishment.ban.type.BanType
-import dev.thebjoredcraft.ultimatemoderation.util.Colors
-import dev.thebjoredcraft.ultimatemoderation.util.MessageBuilder
 import io.leangen.geantyref.TypeToken
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import org.bukkit.Bukkit
-import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin.getPlugin
 import org.incendo.cloud.execution.ExecutionCoordinator
 import org.incendo.cloud.paper.PaperCommandManager
@@ -63,17 +60,5 @@ class UltimateModerationPaper : SuspendingJavaPlugin() {
     override suspend fun onDisableAsync() {
         ChatMessageCollector.stopPush()
         DatabaseConnection.disconnect()
-    }
-
-    companion object {
-        fun send(messageBuilder: MessageBuilder, vararg players: Player) {
-            players.forEach { player -> player.sendMessage(Colors.PREFIX.append(messageBuilder.build())) }
-        }
-
-        fun disable(reason: String) {
-            Bukkit.getConsoleSender()
-                .sendMessage(MessageBuilder().withPrefix().error(reason).build())
-            Bukkit.getPluginManager().disablePlugin(plugin)
-        }
     }
 }
