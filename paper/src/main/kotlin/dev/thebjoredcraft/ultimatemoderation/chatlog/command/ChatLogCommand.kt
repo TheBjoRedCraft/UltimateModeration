@@ -1,5 +1,6 @@
 package dev.thebjoredcraft.ultimatemoderation.chatlog.command
 
+import dev.thebjoredcraft.kcoms.api.common.dateTimeFormatter
 import dev.thebjoredcraft.kcoms.api.common.text.scheme.Colors
 import dev.thebjoredcraft.kcoms.api.common.text.sendText
 import dev.thebjoredcraft.ultimatemoderation.chatlog.ChatLogExporter
@@ -9,9 +10,6 @@ import org.bukkit.OfflinePlayer
 import org.incendo.cloud.bukkit.parser.OfflinePlayerParser
 import org.incendo.cloud.kotlin.coroutines.extension.suspendingHandler
 import org.incendo.cloud.kotlin.extension.buildAndRegister
-import java.time.format.DateTimeFormatter
-
-private val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss")
 
 fun chatLogCommand() {
     plugin.commandManager.buildAndRegister("chatlog") {
@@ -36,7 +34,7 @@ fun chatLogCommand() {
 
                 chatLog.forEach {
                     appendNewline()
-                    primary("[${it.createdAt.format(formatter)}] ")
+                    primary("[${it.createdAt.format(dateTimeFormatter)}] ")
                     colored<Colors.Highlight>(it.senderName)
                     secondary(": ${it.message}")
                 }
@@ -61,7 +59,7 @@ fun chatLogCommand() {
             }
 
             val content = chatLog.joinToString("\n") { entry ->
-                "[${entry.createdAt.format(formatter)}] ${entry.senderName}: ${entry.message}"
+                "[${entry.createdAt.format(dateTimeFormatter)}] ${entry.senderName}: ${entry.message}"
             }
 
             val link = ChatLogExporter.upload(content)
